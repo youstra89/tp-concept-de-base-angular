@@ -1,0 +1,27 @@
+<nav class="isolate inline-flex -space-x-px rounded-md shadow-sm" aria-label="Pagination">
+  <ul class="pagination justify-content-end">
+    <li class="page-item disabled">
+      <button class="page-link" href="#" tabindex="-1" aria-disabled="true"
+      (click)="goToPage(currentPage - 1)"
+      [disabled]="currentPage === 0"
+      >Previous</button>
+    </li>
+
+    @for (page of pageIndices; track page) {
+      <li class="page-item">
+        <button class="page-link"
+           (click)="goToPage(page - 1)"
+        >{{ page }}</button>
+      </li>
+    }
+
+    <li class="page-item">
+      <button class="page-link"
+      (click)="goToPage(currentPage + 1)"
+      [disabled]="currentPage * itemsPerPage >= totalPages - 1"
+         href="#"
+      >Next</button>
+    </li>
+  </ul>
+</nav>
+

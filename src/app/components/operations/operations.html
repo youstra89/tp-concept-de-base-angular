@@ -1,0 +1,110 @@
+<div class="row">
+  <div class="col-7">
+    <div class="input-group mb-3">
+      <span class="input-group-text" id="basic-addon1">AccountId</span>
+      <input type="text" class="form-control" [(ngModel)]="accountId" placeholder="Rechercher" aria-label="Username" aria-describedby="basic-addon1">
+      <button type="button" (click)="getAccount(accountId)" class="input-group-text" id="basic-addon2">Rechercher</button>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3>Selected Account informations</h3>
+      </div>
+      <div class="card-body">
+        <ul class="list-group">
+          <li class="list-group-item">Id : {{ accountOperationHistory.accountId }}</li>
+          <li class="list-group-item">Balance : {{ accountOperationHistory.balance }}</li>
+          <li class="list-group-item">Customer name : {{ accountOperationHistory.customerName }}</li>
+        </ul>
+      </div>
+    </div>
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Op. Type</th>
+          <th scope="col">Amount</th>
+          <th scope="col">Description</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (operation of accountOperationHistory.accountOperationDTOS; track operation.id){
+          <tr>
+            <th scope="row">{{ operation.id }}</th>
+            <td>{{ operation.type }}</td>
+            <td>{{ operation.amount }}</td>
+            <td>{{ operation.description }}</td>
+            <td>
+<!--              <button (click)="editClient(customer)" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#clientModal">Modifier</button> |-->
+<!--              <button (click)="deleteCustomer(customer)" class="btn btn-danger btn-sm">Supprimer</button>-->
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <app-pagination
+      [totalItems]="accountOperationHistory.totalElement"
+      [itemsPerPage]="accountOperationHistory.pageSize"
+      [currentPage]="accountOperationHistory.currentPage"
+      [totalPages]="accountOperationHistory.totalPages"
+      (pageChange)="getNewPage($event)"
+    ></app-pagination>
+    {{accountOperationHistory.totalElement}}
+  </div>
+  <div class="col-5">
+    <div class="card">
+      <div class="card-header">
+        <h3>Opérations</h3>
+      </div>
+      <div class="card-body">
+        <form>
+          <div class="row">
+            <div class="col-3">
+              <label class="form-check-label">
+                <input type="radio" name="type" class="form-check-input" [(ngModel)]="operationType" value="debit"/>
+                Débit
+              </label>
+            </div>
+            <div class="col-3">
+              <label class="form-check-label">
+                <input type="radio" name="type" class="form-check-input" [(ngModel)]="operationType" value="credit"/>
+                Crédit
+              </label>
+            </div>
+            <div class="col-3">
+              <label class="form-check-label">
+                <input type="radio" name="type" class="form-check-input" [(ngModel)]="operationType" value="transfert" (change)="getDestinationAccounts()"/>
+                Transfert
+              </label>
+            </div>
+          </div>
+          <div class="row">
+            @if(operationType != null && operationType == "transfert"){
+              <div class="col-12">
+                <label class="form-label">Destination Account</label>
+                <select class="form-select" aria-label="Default select example"  [(ngModel)]="destinationAccountId" >
+                  <option selected>Selectionnez un compte</option>
+                  @for (account of destinationAccounts; track account.id) {
+                    <option value="{{ account.id }}">{{ account.customer.name }} ({{ account.type }})</option>
+                  }
+                </select>
+              </div>
+            }
+            <div class="col-12">
+              <label class="form-label">Amount</label>
+              <input type="number" class="form-control" min="100" placeholder="Montant" [(ngModel)]="amount" name="amount" aria-label="Montant" aria-describedby="basic-addon1">
+            </div>
+            @if(operationType != null && operationType != "transfert"){
+              <div class="col-12">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-control" placeholder="Description" [(ngModel)]="description" name="description"  aria-label="Description" aria-describedby="basic-addon1">
+              </div>
+            }
+            <div class="mt-3 col-12">
+              <button type="button" class="btn btn-primary" (click)="saveOperation()">Enregistrer</button>
+            </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

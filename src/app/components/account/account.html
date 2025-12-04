@@ -1,0 +1,71 @@
+<div class="d-flex justify-content-between">
+  <h1>Accounts ({{accounts.length}})</h1>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#clientModal" (click)="newAccount()">Nouveau compte</button>
+</div>
+<table class="table table-sm">
+  <thead>
+  <tr>
+    <th scope="col">Id</th>
+    <th scope="col">Customer</th>
+    <th scope="col">Type</th>
+    <th scope="col">Solde</th>
+    <th scope="col">Actions</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (account of accounts; track account.id){
+      <tr>
+        <th scope="row">{{ account.id }}</th>
+        <td>{{ account.customer.name }}</td>
+        <td>{{ account.type }}</td>
+        <td>{{ account.balance }}</td>
+        <td>
+          <button (click)="editAccount(account)" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#clientModal">Modifier</button> |
+          <button (click)="deleteAccount(account)" class="btn btn-danger btn-sm">Supprimer</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<div class="modal fade" id="clientModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-3">
+          <label class="form-label" for="balance">Solde</label>
+          <input type="number"
+                 id="balance"
+                 class="form-control"
+                 [(ngModel)]="selectedAccount.balance"
+                 name="balance">
+        </div>
+
+        @if(account.id == 0 || account.id == null){
+          <div class="mb-3">
+            <label class="form-label" for="type">Type</label>
+            <select class="form-control" id="type" [(ngModel)]="selectedAccount.type">
+              <option value="">-- Choisissez une option --</option>
+              <option value="CA">Current Account</option>
+              <option value="SA">Saving Account</option>
+            </select>
+          </div>
+        }
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" (click)="saveAccount()">Enregistrer</button>
+      </div>
+
+    </form>
+  </div>
+</div>

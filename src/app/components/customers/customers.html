@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-between">
+  <h1>Customers ({{customers.length}})</h1>
+  <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#clientModal" (click)="newClient()">Nouveau client</button>
+</div>
+<table class="table table-sm">
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (customer of customers; track customer.id){
+      <tr>
+        <th scope="row">{{ customer.id }}</th>
+        <td>{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>
+          <button (click)="editClient(customer)" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#clientModal">Modifier</button> |
+          <button (click)="deleteCustomer(customer)" class="btn btn-danger btn-sm">Supprimer</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<div class="modal fade" id="clientModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Client</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-3">
+          <label class="form-label" for="name">Nom</label>
+          <input type="text"
+                 id="name"
+                 class="form-control"
+                 [(ngModel)]="selectedCustomer.name"
+                 name="name">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="email">Email</label>
+          <input type="email"
+                 id="email"
+                 class="form-control"
+                 [(ngModel)]="selectedCustomer.email"
+                 name="email">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" (click)="saveClient()">Enregistrer</button>
+      </div>
+
+    </form>
+  </div>
+</div>
