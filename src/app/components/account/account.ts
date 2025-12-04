@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {FormsModule} from "@angular/forms";
 import {BankAccount, Customer} from '../customers/customers';
 import {AccountService} from '../../services/account-service';
+import {CustomerService} from '../../services/customer.service';
 declare const bootstrap: any;
 
 @Component({
@@ -15,16 +16,19 @@ declare const bootstrap: any;
 export class Account implements OnInit{
   account : BankAccount = {} as BankAccount;
   accounts : BankAccount[] = [];
+  customers : Customer[] = [];
+  customerId : number = 0;
   selectedAccount: BankAccount = {
     id: null as number | null,
     balance: 0,
     status: 'CREATED',
   } as BankAccount;
 
-  constructor(private accountService: AccountService ) {}
+  constructor(private accountService: AccountService, private customerService: CustomerService) {}
 
   ngOnInit() {
     this.getAllAccounts();
+    this.getAllCustomers();
   }
 
   getAllAccounts() {
@@ -37,6 +41,17 @@ export class Account implements OnInit{
       }
     });
     // this.customers = this.accountService.customers
+  }
+
+  getAllCustomers() {
+    this.customerService.getAllCustomers().subscribe({
+      next: response => {
+        this.customers = response as Customer[];
+      },
+      error: err => {
+        console.log(err)
+      }
+    });
   }
 
   getAccount(id: number) {
@@ -76,6 +91,7 @@ export class Account implements OnInit{
   }
 
   editAccount(account: BankAccount) {
+    console.log(account)
     this.selectedAccount = { ...account } as BankAccount;
     console.log(this.selectedAccount)
   }

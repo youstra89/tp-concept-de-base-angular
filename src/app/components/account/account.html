@@ -33,11 +33,23 @@
     <form class="modal-content">
 
       <div class="modal-header">
-        <h5 class="modal-title">Client</h5>
+        <h5 class="modal-title">Compte</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
 
       <div class="modal-body">
+
+        @if(selectedAccount.id == 0 || selectedAccount.id == null){
+          <div class="mb-3">
+            <label class="form-label" for="customerId">Customer</label>
+            <select class="form-control" id="customerId" [(ngModel)]="customerId">
+              <option value="">-- Choisissez une option --</option>
+              @for (customer of customers; track customer.id) {
+                <option value="{{ customer.id }}">{{ customer.name }}</option>
+              }
+            </select>
+          </div>
+        }
 
         <div class="mb-3">
           <label class="form-label" for="balance">Solde</label>
@@ -48,7 +60,7 @@
                  name="balance">
         </div>
 
-        @if(account.id == 0 || account.id == null){
+        @if(selectedAccount.id == 0 || selectedAccount.id == null){
           <div class="mb-3">
             <label class="form-label" for="type">Type</label>
             <select class="form-control" id="type" [(ngModel)]="selectedAccount.type">

@@ -67,6 +67,7 @@ export class Operations implements OnInit{
       apiCall = this.operationService.credit(this.accountId, this.amount, this.description)
     }
     else if(this.operationType == "transfert") {
+      console.log(this.destinationAccountId)
       if(!this.destinationAccountId){
         alert("Veuillez sélectionnez un  compte de destination avant de continuer")
         return;

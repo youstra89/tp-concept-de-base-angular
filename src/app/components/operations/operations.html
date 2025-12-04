@@ -82,7 +82,7 @@
             @if(operationType != null && operationType == "transfert"){
               <div class="col-12">
                 <label class="form-label">Destination Account</label>
-                <select class="form-select" aria-label="Default select example"  [(ngModel)]="destinationAccountId" >
+                <select class="form-select" aria-label="Default select example"  [(ngModel)]="destinationAccountId" name="destinationAccountId">
                   <option selected>Selectionnez un compte</option>
                   @for (account of destinationAccounts; track account.id) {
                     <option value="{{ account.id }}">{{ account.customer.name }} ({{ account.type }})</option>
